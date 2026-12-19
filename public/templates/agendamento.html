@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agendamento Online - Template AmTech</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #17110b;
+      color: #f4e8c8;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2rem; }
+    header { text-align: center; padding: 4rem 0 2rem; }
+    h1 { font-family: 'Monoton', cursive; font-size: clamp(2.5rem, 8vw, 5rem); color: #f2b705; margin-bottom: 1rem; }
+    h2 { font-family: 'Monoton', cursive; font-size: clamp(1.5rem, 4vw, 2.5rem); color: #2de2e6; margin: 2rem 0 1rem; }
+    p { color: #d9ccf5; margin-bottom: 1rem; }
+    .hero { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-bottom: 3rem; }
+    .badge { display: inline-block; padding: 0.4rem 1rem; background: #f2b705; color: #17110b; font-weight: bold; border-radius: 0.5rem; font-size: 0.9rem; text-transform: uppercase; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 3rem 0; }
+    .feature-card {
+      background: #03203f;
+      border: 2px solid #17110b;
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 4px 4px 0 #17110b;
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translate(-2px, -2px); }
+    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feature-title { font-family: 'Monoton', cursive; font-size: 1.5rem; color: #f2b705; margin-bottom: 0.5rem; }
+    .cta { text-align: center; margin: 4rem 0; }
+    .btn {
+      display: inline-block;
+      background: #f2b705;
+      color: #17110b;
+      padding: 1rem 2rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      box-shadow: 4px 4px 0 #17110b;
+      transition: all 0.2s;
+      font-family: 'Monoton', cursive;
+    }
+    .btn:hover { box-shadow: none; transform: translate(-2px, -2px); }
+    footer { text-align: center; padding: 3rem 0; color: #d9ccf5/80; font-size: 0.9rem; }
+    @media (max-width: 768px) { .container { padding: 1rem; } h1 { font-size: 2.5rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Template White-Label</span>
+      <h1>Agendamento Online</h1>
+      <p>Sistema de agendamento de horários com confirmação via WhatsApp</p>
+    </header>
+
+    <section>
+      <h2>O que é</h2>
+      <p>
+        Um sistema completo de agendamento online onde seus clientes podem escolher serviço, data e horário, e você confirma tudo pelo WhatsApp. Ideal para profissionais autônomos, salões, clínicas e prestadores de serviço.
+      </p>
+    </section>
+
+    <section>
+      <h2>Funcionalidades</h2>
+      <div class="features">
+        <div class="feature-card">
+          <span class="feature-icon">📅</span>
+          <div class="feature-title">Agendamento de Horários</div>
+          <p>Seus clientes escolhem serviço, data e horário disponível direto pelo site.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">💬</span>
+          <div class="feature-title">Confirmação WhatsApp</div>
+          <p>Cada agendamento gera uma mensagem pronta para você confirmar com o cliente pelo WhatsApp.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">👤</span>
+          <div class="feature-title">Painel Admin</div>
+          <p>Gerencie agendamentos, serviços e tickets de suporte em um painel completo.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <div class="feature-title">Mobile First</div>
+          <p>Seus clientes agendam de qualquer lugar, pelo celular, de forma simples e rápida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <a href="https://amtech-tpl-agendamento.vercel.app" target="_blank" rel="noopener noreferrer" class="btn">
+        🚀 Ver Demo ao Vivo
+      </a>
+      <p style="margin-top: 1rem; color: #d9ccf5/80;">Abra em uma nova aba</p>
+    </section>
+
+    <footer>
+      <p>AmTech - Sites e Lojas Virtuais em Chapecó (SC) &copy; 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
