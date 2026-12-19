@@ -1,3 +1,5 @@
+import { Forma } from './Desenho'
+
 /** Disco voador cambaleante que bate na montanha da direita, com explosão. */
 export default function DiscoVoador() {
   return (
@@ -20,12 +22,16 @@ export default function DiscoVoador() {
           begin="4s"
           repeatCount="indefinite"
         />
-        <path d="M-18 -6Q0 -34 18 -6Z" fill="#2de2e6" />
-        <ellipse rx="44" ry="11" fill="#cfd6ff" />
-        <g fill="#ff2e88">
-          <circle cx="-24" r="3" />
-          <circle r="3" />
-          <circle cx="24" r="3" />
+        <path d="M-14 8L-30 44H30L14 8Z" fill="#fff6a8" opacity=".22" />
+        <Forma>
+          <path d="M-19 -6Q0 -38 19 -6Z" fill="#2de2e6" />
+          <ellipse rx="46" ry="12" fill="#cfd6ff" />
+        </Forma>
+        <path d="M-10 -20Q-4 -26 4 -26" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+        <g fill="#ff2e88" stroke="#0d0620" strokeWidth="2.5">
+          <circle cx="-26" cy="1" r="3.5" />
+          <circle cy="3" r="3.5" />
+          <circle cx="26" cy="1" r="3.5" />
         </g>
       </g>
 

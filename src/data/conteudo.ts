@@ -2,20 +2,17 @@ export const servicos = [
   {
     titulo: 'Sites',
     texto: 'Página para apresentar seu negócio e receber contato.',
-    cor: 'text-ciano shadow-[8px_8px_0_#2de2e6]',
-    fundo: 'from-ciano/25',
+    classes: 'border-ciano text-ciano shadow-[8px_8px_0_#2de2e6]',
   },
   {
     titulo: 'Lojas virtuais',
     texto: 'Catálogo, pedido e pagamento pela internet.',
-    cor: 'text-rosa shadow-[8px_8px_0_#ff2e88]',
-    fundo: 'from-rosa/25',
+    classes: 'border-rosa text-rosa shadow-[8px_8px_0_#ff2e88]',
   },
   {
     titulo: 'Painel admin',
     texto: 'Acompanhe os pedidos em um só lugar.',
-    cor: 'text-ouro shadow-[8px_8px_0_#ffd23f]',
-    fundo: 'from-ouro/25',
+    classes: 'border-ouro text-ouro shadow-[8px_8px_0_#ffd23f]',
   },
 ] as const
 

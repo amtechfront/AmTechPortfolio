@@ -1,5 +1,8 @@
 import { contato } from '../data/conteudo'
-import Onda from './Onda'
+import { degradeCss } from '../lib/gradiente'
+import FundoMagma from './camadas/FundoMagma'
+
+const FUNDO = degradeCss(['#0a1120', '#1d0c14', '#3a0f0a', '#6e1606', '#a52a0a', '#d9520a', '#ff8a1f', '#ffc04d'])
 
 const linhas = [
   ['WhatsApp', contato.whatsapp],
@@ -9,19 +12,24 @@ const linhas = [
 
 export default function Contato() {
   return (
-    <>
-    <Onda cor="#ffe27a" />
-    <footer id="contato" className="bg-gradient-to-b from-[#ffe27a] via-[#ff9ec7] to-[#9ff3f5] px-6 pb-20 pt-10 text-noite">
-      <div className="mx-auto flex max-w-[1072px] flex-col gap-5">
-        <h2 className="revela texto-degrade-escuro w-fit text-[clamp(36px,6vw,72px)] leading-[1.05]">Bora tirar sua ideia do papel?</h2>
+    <footer
+      id="contato"
+      data-camada="magma"
+      className="relative overflow-hidden text-white"
+      style={{ backgroundImage: FUNDO }}
+    >
+      <FundoMagma />
+      <div className="relative z-10 mx-auto flex max-w-[1072px] flex-col gap-5 px-6 pb-[420px] pt-40">
+        <h2 className="revela text-[clamp(36px,6vw,72px)] leading-[1.05] [text-shadow:4px_4px_0_#3a0a05]">
+          Bora tirar sua ideia do papel?
+        </h2>
         {linhas.map(([nome, valor]) => (
-          <p key={nome} className="text-xl">
+          <p key={nome} className="max-w-[560px] border-b border-white/25 pb-3 text-xl">
             {nome}: {valor}
           </p>
         ))}
-        <p className="pt-8 text-[#55555f]">AmTech · Anderson Menegatti · Chapecó (SC)</p>
+        <p className="pt-6 text-white/70">AmTech · Anderson Menegatti · Chapecó (SC)</p>
       </div>
     </footer>
-    </>
   )
 }

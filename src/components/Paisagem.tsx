@@ -1,8 +1,7 @@
 import { CicloDiaNoite } from '../lib/ciclo'
 import { paradas } from '../lib/gradiente'
-import Astronauta from './Astronauta'
 import DiscoVoador from './DiscoVoador'
-import Estrada from './Estrada'
+import Mar from './Mar'
 
 const CEU_NOITE = ['#160b2e', '#2a1154', '#4a1a6e', '#7a2a80', '#b8407a', '#e0667a']
 const CEU_DIA = ['#3a3aa0', '#4f6fd0', '#6fa8e8', '#a8d4f2', '#ffd9bd']
@@ -11,6 +10,11 @@ const LISTRAS = [
   [250, 5],
   [265, 7],
   [282, 9],
+]
+const NUVENS = [
+  { y: 150, e: 1, dur: 90, ini: -10 },
+  { y: 190, e: 0.7, dur: 120, ini: -60 },
+  { y: 120, e: 1.3, dur: 150, ini: -100 },
 ]
 const ESTRELAS = Array.from({ length: 40 }, (_, i) => ({
   cx: (i * 197) % 1200,
@@ -48,6 +52,9 @@ export default function Paisagem() {
           <stop offset="0" stopColor="#ffd23f" />
           <stop offset="1" stopColor="#ff2e88" />
         </linearGradient>
+        <pattern id="malha" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+          <path d="M0 0H26M0 0V26" stroke="#2de2e6" strokeOpacity=".3" strokeWidth="1.2" />
+        </pattern>
         <mask id="listras">
           <rect x="420" y="40" width="360" height="270" fill="#fff" />
           {LISTRAS.map(([y, h]) => (
@@ -85,18 +92,51 @@ export default function Paisagem() {
         </circle>
       </g>
 
+      {/* Nuvens (só de dia) */}
+      <g opacity=".9">
+        <CicloDiaNoite attr="opacity" dia=".9" noite="0" />
+        {NUVENS.map((n) => (
+          <g key={n.y}>
+            <animateTransform attributeName="transform" type="translate" values={`-200 ${n.y};1400 ${n.y}`} dur={`${n.dur}s`} begin={`${n.ini}s`} repeatCount="indefinite" />
+            <g transform={`scale(${n.e})`} fill="#fff" opacity=".85">
+              <ellipse rx="50" ry="16" />
+              <ellipse cx="-30" cy="6" rx="30" ry="12" />
+              <ellipse cx="34" cy="6" rx="32" ry="12" />
+            </g>
+          </g>
+        ))}
+      </g>
+
+      {/* Cadeia de montanhas ao fundo */}
+      <path
+        d="M0 300V240L90 190L190 250L300 205L420 270L520 300ZM680 300L790 215L900 265L1010 190L1120 250L1200 215V300Z"
+        fill="#3a2a7a"
+        opacity=".85"
+        stroke="#2de2e6"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      >
+        <CicloDiaNoite attr="fill" dia="#8a7ae0" noite="#3a2a7a" />
+      </path>
+      {/* Montanhas da frente, com malha neon */}
       <path
         d="M0 300V210L110 150L210 250L300 190L440 300ZM760 300L890 185L980 250L1090 140L1200 220V300Z"
         fill="#160b2e"
         stroke="#2de2e6"
-        strokeWidth="3"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
       >
         <CicloDiaNoite attr="fill" dia="#5b4fc4" noite="#160b2e" />
       </path>
+      <path
+        d="M0 300V210L110 150L210 250L300 190L440 300ZM760 300L890 185L980 250L1090 140L1200 220V300Z"
+        fill="url(#malha)"
+      />
+      <path d="M110 150L96 172L110 166L124 176ZM1090 140L1076 164L1090 158L1104 168Z" fill="#fff" opacity=".85" />
+
 
       <DiscoVoador />
-      <Estrada />
-      <Astronauta />
+      <Mar />
     </svg>
   )
 }

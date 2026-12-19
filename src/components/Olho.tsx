@@ -2,7 +2,6 @@ type Props = {
   id: string
   largura: number
   comAtomo?: boolean
-  className?: string
 }
 
 const ABERTO = 'M74 104Q100 82 126 104Q100 126 74 104Z'
@@ -26,12 +25,11 @@ function Piscar() {
   )
 }
 
-export default function Olho({ id, largura, comAtomo = false, className }: Props) {
+export default function Olho({ id, largura, comAtomo = false }: Props) {
   return (
     <svg
       viewBox={comAtomo ? '0 0 200 200' : '60 78 80 52'}
       width={largura}
-      className={className}
       style={{ maxWidth: '100%', overflow: 'visible' }}
       role="img"
       aria-label={comAtomo ? 'Marca AmTech: olho dentro de um átomo' : 'Marca AmTech: um olho'}

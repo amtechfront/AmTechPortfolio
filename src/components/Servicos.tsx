@@ -1,33 +1,38 @@
 import { servicos } from '../data/conteudo'
+import { degradeCss } from '../lib/gradiente'
+import { IconeLoja, IconePainel, IconeSite } from './Icones'
+import FundoSolo from './camadas/FundoSolo'
 
-const ICONE: Record<string, { cor: string; sombra: string }> = {
-  Sites: { cor: '#2de2e6', sombra: '#2de2e6' },
-  'Lojas virtuais': { cor: '#ff2e88', sombra: '#ff2e88' },
-  'Painel admin': { cor: '#ffd23f', sombra: '#ffd23f' },
-}
+const ICONES = [IconeSite, IconeLoja, IconePainel]
+const CORES = ['#2de2e6', '#ff2e88', '#ffd23f']
+
+const FUNDO = degradeCss(['#4a2e1c', '#3b2416', '#2b1a10', '#1f130c', '#150d0a'])
 
 export default function Servicos() {
   return (
-    <section id="servicos" className="relative mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pt-24 pb-32">
-      <div className="flex flex-col items-center gap-4 mb-10">
-        <h2 className="texto-degrade w-fit text-[clamp(40px,8vw,80px)] font-pixel leading-none drop-shadow-[8px_8px_0_#160b2e]">
-          O que eu faço
-        </h2>
-      </div>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-7">
-        {servicos.map((s) => {
-          const icone = ICONE[s.titulo]
-          return (
-            <div key={s.titulo} className="revela borda-giratoria card-servico">
-              <div className="sombra-canto" />
-              <div className="relative z-10 flex h-[56px] w-[56px] flex-shrink-0 items-center justify-center rounded-[14px] font-pixel text-[30px] mb-3" style={{ background: icone.cor, color: '#160b2e', boxShadow: `8px 8px 0 ${icone.sombra}` }}>
-                {s.titulo === 'Sites' ? '☁' : s.titulo === 'Lojas virtuais' ? '🛒' : '🎮'}
+    <section
+      id="servicos"
+      data-camada="solo"
+      className="relative overflow-hidden"
+      style={{ backgroundImage: FUNDO }}
+    >
+      <FundoSolo />
+      <div className="relative z-10 mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pb-28 pt-28">
+        <h2 className="text-5xl">O que eu faço</h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-7">
+          {servicos.map((s, i) => {
+            const Icone = ICONES[i]
+            return (
+            <div key={s.titulo} className={`revela flex flex-col gap-3 border-2 bg-[#140b06]/85 p-7 ${s.classes}`}>
+              <div className="mb-1 w-fit motion-safe:animate-[bob_4s_ease-in-out_infinite]">
+                <Icone cor={CORES[i]} />
               </div>
               <h3 className="font-pixel text-[34px] leading-none">{s.titulo}</h3>
-              <p className="leading-relaxed text-[#d9ccf5]/95">{s.texto}</p>
+              <p className="leading-relaxed text-[#e6d8c8]">{s.texto}</p>
             </div>
-          )
-        })}
+            )
+          })}
+        </div>
       </div>
     </section>
   )

@@ -17,3 +17,9 @@ export function paradas(cores: string[], n = 13) {
     return { offset: p, cor: misturar(cores[i], cores[i + 1], t * t * (3 - 2 * t)) }
   })
 }
+
+/** Degradê linear em CSS, com transição suave entre todas as cores. */
+export function degradeCss(cores: string[], angulo = '180deg', n = 24) {
+  const lista = paradas(cores, n).map((p) => `${p.cor} ${(p.offset * 100).toFixed(1)}%`)
+  return `linear-gradient(${angulo}, ${lista.join(', ')})`
+}
