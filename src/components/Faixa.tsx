@@ -25,9 +25,6 @@ export default function Faixa() {
         ))}
       </div>
       </div>
-      <svg viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-3 left-0 h-3 w-full -scale-y-100">
-        <path d={SERRA} fill="#ffd23f" />
-      </svg>
     </div>
   )
 }

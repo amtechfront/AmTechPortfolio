@@ -1,19 +1,19 @@
 import { smokeshop } from '../data/conteudo'
-import { degradeCss } from '../lib/gradiente'
-import FundoCaverna from './camadas/FundoCaverna'
+import { CORES_MAR, degradeFatia } from '../lib/gradiente'
+import FundoAbismo from './camadas/FundoAbismo'
 
-const FUNDO = degradeCss(['#150d0a', '#1a1030', '#171a3a', '#0f1a33', '#0a1120'])
+const FUNDO = degradeFatia(CORES_MAR, 0.36, 0.78)
 
 export default function Projeto() {
   return (
     <section
       id="projetos"
-      data-camada="caverna"
+      data-camada="abismo"
       className="relative overflow-hidden"
       style={{ backgroundImage: FUNDO }}
     >
-      <FundoCaverna />
-      <div className="relative z-10 mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pb-40 pt-40">
+      <FundoAbismo />
+      <div className="relative z-10 mx-auto flex max-w-[1120px] flex-col gap-8 px-6 pb-[520px] pt-40">
       <h2 className="revela text-5xl">No ar agora</h2>
       <div className="revela overflow-hidden border-2 border-[#f5c518] bg-[#141c12]">
         <div className="flex h-3">

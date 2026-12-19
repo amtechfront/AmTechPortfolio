@@ -1,47 +1,67 @@
 import { useEffect, useState } from 'react'
 
-type Camada = { id: string; nome: string; de: number; ate: number; cor: string }
+/** Pontos [fração da seção, profundidade em km]. Positivo é acima do mar, negativo é abaixo. */
+type Secao = { id: string; pontos: [number, number][] }
 
-// Profundidade em km: positivo é acima da superfície, negativo é abaixo.
-const CAMADAS: Camada[] = [
-  { id: 'espaco', nome: 'ESPAÇO', de: 400, ate: 100, cor: '#2de2e6' },
-  { id: 'superficie', nome: 'SUPERFÍCIE / -50 M', de: 0, ate: -0.2, cor: '#2de2e6' },
-  { id: 'crepusculo', nome: 'CREPÚSCULO / -500 M', de: -0.2, ate: -1, cor: '#6a2478' },
-  { id: 'abissal', nome: 'FOSSA ABISSAL / -11.000 M', de: -1, ate: -11, cor: '#0a0620' },
-  { id: 'manto', nome: 'MANTO / -1.500 KM', de: -11, ate: -2900, cor: '#ff7a1a' },
-  { id: 'nucleo', nome: 'NÚCLEO / -6.371 KM', de: -5100, ate: -6371, cor: '#fffbe0' },
+const SECOES: Secao[] = [
+  { id: 'espaco', pontos: [[0, 400], [1, 100]] },
+  { id: 'superficie', pontos: [[0, 12], [1, 0]] },
+  { id: 'mar', pontos: [[0, 0], [1, -1]] },
+  { id: 'abismo', pontos: [[0, -1], [1, -6]] },
+  { id: 'fossa', pontos: [[0, -6.5], [1, -11]] },
 ]
+
+function zona(km: number, secao: string): [string, string] {
+  if (km >= 100) return ['ESPAÇO', '#2de2e6']
+  if (secao === 'superficie') return ['SUPERFÍCIE DO MAR', '#ff8fc0']
+  if (km > -0.2) return ['ZONA DA LUZ', '#7fe6ff']
+  if (km > -1) return ['ZONA DO CREPÚSCULO', '#5aa8ff']
+  if (km > -4) return ['ZONA DA MEIA-NOITE', '#8a9bff']
+  if (km > -6) return ['ZONA ABISSAL', '#9b87ff']
+  return ['FOSSA OCEÂNICA', '#b48bff']
+}
+
+function interpolar(pontos: [number, number][], f: number) {
+  for (let i = 1; i < pontos.length; i++) {
+    if (f <= pontos[i][0]) {
+      const [f0, k0] = pontos[i - 1]
+      const [f1, k1] = pontos[i]
+      return k0 + ((k1 - k0) * (f - f0)) / (f1 - f0)
+    }
+  }
+  return pontos[pontos.length - 1][1]
+}
 
 function formatar(km: number) {
   const a = Math.abs(km)
   const sinal = km > 0.0005 ? '+' : km < -0.0005 ? '−' : ''
-  if (a <= 11) return `${sinal}${Math.round(a * 1000).toLocaleString('pt-BR')} M`
+  if (a < 1) return `${sinal}${Math.round(a * 1000)} M`
   return `${sinal}${Math.round(a).toLocaleString('pt-BR')} KM`
 }
 
-/** Medidor fixo que mostra em qual camada da Terra você está e a profundidade. */
+/** Medidor fixo que mostra em qual zona você está e a profundidade. */
 export default function Profundidade() {
-  const [info, setInfo] = useState({ nome: CAMADAS[0].nome, valor: formatar(400), cor: CAMADAS[0].cor })
+  const [info, setInfo] = useState({ nome: 'ESPAÇO', valor: formatar(400), cor: '#2de2e6' })
 
   useEffect(() => {
     let quadro = 0
     const calcular = () => {
       const meio = window.scrollY + window.innerHeight * 0.5
-      let achada = CAMADAS[0]
-      let km = CAMADAS[0].de
-      for (const c of CAMADAS) {
+      let atual = SECOES[0]
+      let f = 0
+      for (const c of SECOES) {
         const el = document.querySelector<HTMLElement>(`[data-camada="${c.id}"]`)
         if (!el) continue
         const topo = el.getBoundingClientRect().top + window.scrollY
-        const fim = topo + el.offsetHeight
         if (meio >= topo) {
-          achada = c
-          const f = Math.min(1, Math.max(0, (meio - topo) / (fim - topo)))
-          km = c.de + (c.ate - c.de) * f
+          atual = c
+          f = Math.min(1, Math.max(0, (meio - topo) / el.offsetHeight))
         }
       }
+      const km = interpolar(atual.pontos, f)
+      const [nome, cor] = zona(km, atual.id)
       const valor = formatar(km)
-      setInfo((a) => (a.valor === valor && a.nome === achada.nome ? a : { nome: achada.nome, valor, cor: achada.cor }))
+      setInfo((a) => (a.valor === valor && a.nome === nome ? a : { nome, valor, cor }))
     }
     const agendar = () => {
       cancelAnimationFrame(quadro)
@@ -62,7 +82,7 @@ export default function Profundidade() {
       aria-hidden="true"
       className="pointer-events-none fixed bottom-4 right-4 z-50 border border-white/25 bg-black/65 px-4 py-2 font-pixel leading-tight backdrop-blur-sm"
     >
-      <div className="text-base text-white/60">CAMADA</div>
+      <div className="text-base text-white/60">VOCÊ ESTÁ EM</div>
       <div className="text-xl" style={{ color: info.cor }}>
         {info.nome}
       </div>

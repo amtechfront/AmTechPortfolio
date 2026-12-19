@@ -28,6 +28,71 @@ export const smokeshop = {
   url: 'https://amtech-smoke-shop.vercel.app',
 }
 
+
+
+export const templates = [
+  {
+    nome: 'amtech-tpl-loja-simples',
+    titulo: 'Loja Simples',
+    subtitulo: 'Vitrine / Cardápio Digital',
+    descricao:
+      'Loja virtual estática sem banco de dados. Carrinho no localStorage e fechamento direto pelo WhatsApp. Ideal para pequenos negócios que querem começar rápido.',
+    recursos: 'Carrinho localStorage · Pedido via WhatsApp · Sem banco · SSG estático',
+    url: 'https://github.com/amtechfront/amtech-tpl-loja-simples',
+    tipo: 'vitrine',
+  },
+  {
+    nome: 'amtech-tpl-loja-completa',
+    titulo: 'Loja Completa',
+    subtitulo: 'E-commerce com Banco e Admin',
+    descricao:
+      'Loja completa com Turso (SQLite), painel administrativo, cálculo de frete por CEP, checkout híbrido WhatsApp + Mercado Pago (Pix/cartão) e autenticação de cliente.',
+    recursos: 'Banco Turso · Painel admin · Frete por CEP · Mercado Pago · Login cliente',
+    url: 'https://github.com/amtechfront/amtech-tpl-loja-completa',
+    tipo: 'completa',
+  },
+  {
+    nome: 'amtech-tpl-catalogo-pro',
+    titulo: 'Catálogo Pro',
+    subtitulo: 'Vitrine de Veículos / Imóveis',
+    descricao:
+      'Vitrine de anúncios de veículos ou imóveis com Turso, painel admin, filtros de categoria e contato direto por WhatsApp por item. Sem carrinho, sem checkout.',
+    recursos: 'Banco Turso · Filtros · Contato WhatsApp por item · Painel admin',
+    url: 'https://github.com/amtechfront/amtech-tpl-catalogo-pro',
+    tipo: 'catalogo',
+  },
+  {
+    nome: 'amtech-tpl-agendamento',
+    titulo: 'Agendamento Online',
+    subtitulo: 'Sistema de Agendamento com Confirmação',
+    descricao:
+      'Sistema de agendamento de horários online com Turso, painel administrativo e confirmação de agendamento pelo WhatsApp.',
+    recursos: 'Banco Turso · Agendamento de horários · Confirmação WhatsApp · Painel admin',
+    url: 'https://github.com/amtechfront/amtech-tpl-agendamento',
+    tipo: 'agendamento',
+  },
+  {
+    nome: 'amtech-tpl-landing',
+    titulo: 'Landing Page',
+    subtitulo: 'Alta Conversão com WhatsApp',
+    descricao:
+      'Landing page estática (SSG) focada em conversão direta para WhatsApp. Sem banco, sem admin, sem carrinho. Ideal para serviços e profissionais autônomos.',
+    recursos: 'SSG estático · CTA WhatsApp · Hero · Serviços · FAQ · Contato',
+    url: 'https://github.com/amtechfront/amtech-tpl-landing',
+    tipo: 'landing',
+  },
+  {
+    nome: 'amtech-tpl-biolink',
+    titulo: 'Bio Link',
+    subtitulo: 'Cartão Digital Ultra-Rápido',
+    descricao:
+      'Cartão digital / bio link estático ultra-rápido com avatar, bio, links rápidos e contato direto pelo WhatsApp. Sem banco, sem admin.',
+    recursos: 'Avatar e bio · Links rápidos · WhatsApp direto · Página única estática',
+    url: 'https://github.com/amtechfront/amtech-tpl-biolink',
+    tipo: 'biolink',
+  },
+] as const;
+
 // Troque pelos seus dados reais
 export const contato = {
   whatsapp: '[SEU NÚMERO]',

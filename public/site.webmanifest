@@ -1,0 +1,17 @@
+{
+  "name": "AmTech - Sites e lojas virtuais em Chapecó (SC)",
+  "short_name": "AmTech",
+  "description": "Criação de sites e lojas virtuais, do catálogo ao pedido, com painel para o cliente acompanhar tudo. Chapecó - SC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#160b2e",
+  "theme_color": "#160b2e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "pt-BR"
+}

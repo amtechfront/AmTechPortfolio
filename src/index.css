@@ -22,3 +22,33 @@
     }
   }
 }
+
+/* Bichos que cruzam a tela nadando. Sem movimento, ficam parados na posição --x. */
+.nadar {
+  transform: translateX(var(--x));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nadar {
+    animation: nada var(--d) linear infinite;
+    animation-delay: var(--atraso);
+  }
+  .nadar-volta {
+    animation-name: nadaVolta;
+  }
+}
+@keyframes nada {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(115vw);
+  }
+}
+@keyframes nadaVolta {
+  from {
+    transform: translateX(115vw);
+  }
+  to {
+    transform: translateX(-30vw);
+  }
+}
