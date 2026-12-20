@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    { "source": "/templates/loja-simples.html", "destination": "/templates/loja-simples.html" },
+    { "source": "/templates/loja-completa.html", "destination": "/templates/loja-completa.html" },
+    { "source": "/templates/catalogo-pro.html", "destination": "/templates/catalogo-pro.html" },
+    { "source": "/templates/agendamento.html", "destination": "/templates/agendamento.html" },
+    { "source": "/templates/landing.html", "destination": "/templates/landing.html" },
+    { "source": "/templates/biolink.html", "destination": "/templates/biolink.html" },
+    { "source": "/(.*)", "destination": "/" }
+  ]
+}
