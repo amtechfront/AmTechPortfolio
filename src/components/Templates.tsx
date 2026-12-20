@@ -15,39 +15,40 @@ export default function Templates() {
           Escolha o modelo que cabe no seu bolso. Do cardápio simples à loja com painel e banco de dados.
         </p>
         <div className="revela mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {templates.map((t) => (
-            <a
-              key={t.nome}
-              href={t.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card flex flex-col gap-4 p-7 border-2 bg-[#03203f] hover:border-[#ff2e88] transition-colors group"
-            >
-              <div className="flex items-start gap-3">
-                <span className="text-xl" aria-hidden="true">
-                  {t.tipo === 'vitrine' ? '🏪' : t.tipo === 'completa' ? '🛒' : t.tipo === 'catalogo' ? '📋' : t.tipo === 'agendamento' ? '📅' : t.tipo === 'landing' ? '📄' : '🪪'}
-                </span>
-                <span
-                  className={`text-xs font-pixel font-bold uppercase tracking-wider px-2 py-1 rounded bg-[#17110b] text-[#ff2e88] border border-[#ff2e88]/50`}
-                >
-                  {t.tipo}
-                </span>
-              </div>
-              <h3 className="font-pixel text-xl leading-none group-hover:text-[#ff2e88] transition-colors">
-                {t.titulo}
-              </h3>
-              <span className="text-xs text-[#d9ccf5]/70">{t.subtitulo}</span>
-              <p className="text-sm leading-relaxed text-[#a8b2c1] mt-2">{t.descricao}</p>
-              <div className="mt-4 flex items-center gap-1 text-[11px] text-[#ff2e88]/80 font-bold">
-                {t.recursos.split(' · ').map((r, i) => (
-                  <span key={i} className="flex items-center gap-1">
-                    <span className="w-1 h-1 rounded-full bg-[#ff2e88]/50" />
-                    {r}
+          {templates.map((t) => {
+            const tipoIcon = t.tipo === 'vitrine' ? '🏪' : t.tipo === 'completa' ? '🛒' : t.tipo === 'catalogo' ? '📋' : '🪪'
+            return (
+              <a
+                key={t.nome}
+                href={t.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card flex flex-col gap-4 p-7 border-2 bg-[#03203f] hover:border-[#ff2e88] transition-colors group"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="text-xl" aria-hidden="true">{tipoIcon}</span>
+                  <span
+                    className={`text-xs font-pixel font-bold uppercase tracking-wider px-2 py-1 rounded bg-[#17110b] text-[#ff2e88] border border-[#ff2e88]/50`}
+                  >
+                    {t.tipo}
                   </span>
-                ))}
-              </div>
-            </a>
-          ))}
+                </div>
+                <h3 className="font-pixel text-xl leading-none group-hover:text-[#ff2e88] transition-colors">
+                  {t.titulo}
+                </h3>
+                <span className="text-xs text-[#d9ccf5]/70">{t.subtitulo}</span>
+                <p className="text-sm leading-relaxed text-[#a8b2c1] mt-2">{t.descricao}</p>
+                <div className="mt-4 flex items-center gap-1 text-[11px] text-[#ff2e88]/80 font-bold">
+                  {t.recursos.split(' · ').map((r, i) => (
+                    <span key={i} className="flex items-center gap-1">
+                      <span className="w-1 h-1 rounded-full bg-[#ff2e88]/50" />
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              </a>
+            )
+          })}
         </div>
       </div>
     </section>
