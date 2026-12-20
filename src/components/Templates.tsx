@@ -46,9 +46,6 @@ export default function Templates() {
                   </span>
                 ))}
               </div>
-              <span className="mt-auto text-[#ff2e88] font-pixel text-sm hover:underline">
-                Ver repositório ↗
-              </span>
             </a>
           ))}
         </div>
