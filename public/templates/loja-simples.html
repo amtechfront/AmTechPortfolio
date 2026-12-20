@@ -1,125 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loja Simples - Template AmTech</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #17110b;
-      color: #f4e8c8;
-      line-height: 1.6;
-    }
-    .container { max-width: 1120px; margin: 0 auto; padding: 2rem; }
-    header { text-align: center; padding: 4rem 0 2rem; }
-    h1 { font-family: 'Monoton', cursive; font-size: clamp(2.5rem, 8vw, 5rem); color: #f2b705; margin-bottom: 1rem; }
-    h2 { font-family: 'Monoton', cursive; font-size: clamp(1.5rem, 4vw, 2.5rem); color: #2de2e6; margin: 2rem 0 1rem; }
-    p { color: #d9ccf5; margin-bottom: 1rem; }
-    .hero { display: flex; flex-direction: column; align-items: center; gap: 2rem; margin-bottom: 3rem; }
-    .badge { display: inline-block; padding: 0.4rem 1rem; background: #f2b705; color: #17110b; font-weight: bold; border-radius: 0.5rem; font-size: 0.9rem; text-transform: uppercase; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin: 3rem 0; }
-    .feature-card {
-      background: #03203f;
-      border: 2px solid #17110b;
-      border-radius: 1rem;
-      padding: 2rem;
-      box-shadow: 4px 4px 0 #17110b;
-      transition: transform 0.2s;
-    }
-    .feature-card:hover { transform: translate(-2px, -2px); }
-    .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .feature-title { font-family: 'Monoton', cursive; font-size: 1.5rem; color: #f2b705; margin-bottom: 0.5rem; }
-    .cta { text-align: center; margin: 4rem 0; }
-    .btn {
-      display: inline-block;
-      background: #f2b705;
-      color: #17110b;
-      padding: 1rem 2rem;
-      font-size: 1.5rem;
-      font-weight: bold;
-      border-radius: 0.5rem;
-      text-decoration: none;
-      box-shadow: 4px 4px 0 #17110b;
-      transition: all 0.2s;
-      font-family: 'Monoton', cursive;
-    }
-    .btn:hover { box-shadow: none; transform: translate(-2px, -2px); }
-    .warning { background: #1a1a2e; border: 1px solid #333; padding: 1.5rem; border-radius: 0.5rem; margin: 2rem 0; color: #d9ccf5; }
-    footer { text-align: center; padding: 3rem 0; color: #d9ccf5/80; font-size: 0.9rem; }
-    @media (max-width: 768px) { .container { padding: 1rem; } h1 { font-size: 2.5rem; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja Simples | Modelo AmTech</title>
+<meta name="description" content="Vitrine ou cardápio digital com pedido pelo WhatsApp. Modelo de site da AmTech, de Chapecó (SC).">
+<meta name="theme-color" content="#160b2e">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/templates.css">
 </head>
-<body>
-  <div class="container">
-    <header>
-      <span class="badge">Template White-Label</span>
-      <h1>Loja Simples</h1>
-      <p>Vitrine / Cardápio Digital - Estático, sem banco, carrinho no localStorage</p>
-    </header>
-
-    <section>
-      <h2>O que é</h2>
-      <p>
-        Uma loja virtual simples e rápida, ideal para pequenos negócios que querem começar a vender online sem complexidade.
-        Sem banco de dados, sem login de cliente, sem carrinho complexo. O cliente adiciona produtos à sacola e finaliza o pedido direto pelo WhatsApp.
-      </p>
-    </section>
-
-    <section>
-      <h2>Funcionalidades</h2>
-      <div class="features">
-        <div class="feature-card">
-          <span class="feature-icon">🏪</span>
-          <div class="feature-title">Catálogo de Produtos</div>
-          <p>Exiba seus produtos com imagem, descrição, preço e estoque. Organizado por categorias com cores distintas.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🛒</span>
-          <div class="feature-title">Carrinho no LocalStorage</div>
-          <p>O cliente adiciona produtos à sacola e eles ficam salvos no navegador, mesmo fechando a página.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">💬</span>
-          <div class="feature-title">Pedido pelo WhatsApp</div>
-          <p>Finaliza o pedido com uma mensagem pronta no WhatsApp, contendo todos os itens, quantidades e valor total.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">⚡</span>
-          <div class="feature-title">Carregamento Instantâneo</div>
-          <p>Site estático (SSG) carrega em milissegundos. Sem banco de dados, sem servidor, sem custo de hospedagem caro.</p>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">🎨</span>
-          <div class="feature-title">White-Label</div>
-          <tr>Troque nome, cores, WhatsApp e textos em um único arquivo de configuração.</td>
-        </div>
-        <div class="feature-card">
-          <span class="feature-icon">📱</span>
-          <div class="feature-title">Mobile First</div>
-          <p>Design responsivo que funciona perfeitamente em celular, tablet e desktop.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="warning">
-      <h2>⚠️ O que este template NÃO tem</h2>
-      <p>Sem banco de dados, sem painel administrativo, sem login de cliente, sem carrinho persistente entre dispositivos, sem pagamento online (Pix/cartão). Para isso, use o template <strong>Loja Completa</strong>.</p>
-    </section>
-
-    <section class="cta">
-      <a href="https://amtech-tpl-loja-simples.vercel.app" target="_blank" rel="noopener noreferrer" class="btn">
-        🚀 Ver Demo ao Vivo
-      </a>
-      <p style="margin-top: 1rem; color: #d9ccf5/80;">Abra em uma nova aba</p>
-    </section>
-
-    <footer>
-      <p>AmTech - Sites e Lojas Virtuais em Chapecó (SC) &copy; 2026</p>
-    </footer>
+<body data-modelo="loja-simples" data-nome="Loja Simples" style="--acento:#2de2e6">
+<div class="fundo" aria-hidden="true"></div>
+<header class="topo wrap"><a class="marca" href="/"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="#2de2e6" stroke-width="2" transform="rotate(-24 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="#ff2e88" stroke-width="2" transform="rotate(36 32 32)"/><path d="M14 32Q32 14 50 32Q32 50 14 32Z" fill="#e9e4f5" stroke="#0d0620" stroke-width="2.5"/><circle cx="32" cy="32" r="8" fill="#2de2e6" stroke="#0d0620" stroke-width="2"/><circle cx="32" cy="32" r="3.5" fill="#0d0620"/></svg><span>AMTECH</span></a><nav><a href="/">← Voltar ao site</a><a href="index.html">Todos os modelos</a></nav></header>
+<main>
+<section class="hero wrap">
+  <div class="hero-texto">
+    <span class="etiqueta">MODELO 01</span>
+    <h1>Loja Simples</h1>
+    <p class="lead">Uma vitrine ou cardápio digital para mostrar seus produtos. O cliente escolhe os itens, monta o carrinho e manda o pedido pronto pelo WhatsApp. Sem complicação.</p>
+    <ul class="chips"><li>Pedido por WhatsApp</li><li>Sem banco de dados</li></ul>
+    <div class="acoes">
+      <a class="btn btn-demo js-demo" href="#" target="_blank" rel="noopener noreferrer">Ver demo ao vivo ↗</a>
+      <a class="btn btn-ghost js-whats" href="#contato">Quero este modelo</a>
+    </div>
   </div>
+  <div class="hero-mock"><svg viewBox="0 0 240 440" role="img" aria-label="Desenho do modelo num celular" class="mock mock-tel">
+<defs><clipPath id="t1"><rect x="22" y="30" width="196" height="380" rx="22"/></clipPath></defs>
+<ellipse cx="120" cy="430" rx="86" ry="8" fill="#000" opacity=".35"/>
+<rect x="10" y="6" width="220" height="428" rx="36" fill="#1d1338" stroke="#0d0620" stroke-width="5"/>
+<rect x="22" y="30" width="196" height="380" rx="22" fill="#f4f0ff"/>
+<g clip-path="url(#t1)"><rect x="22" y="30" width="196" height="46" fill="#2de2e6"/><rect x="34" y="46" width="70" height="10" rx="5" fill="#fff"/><circle cx="196" cy="53" r="13" fill="#fff" stroke="#0d0620" stroke-width="2.6"/><path d="M189 48h3l2 8h7l2-6h-12" stroke="#0d0620" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="205" cy="43" r="7" fill="#ff2e88" stroke="#0d0620" stroke-width="2"/><text x="205" y="47" font-family="VT323,monospace" font-size="12" fill="#fff" text-anchor="middle" font-weight="400">3</text><rect x="34" y="86" width="50" height="16" rx="8" fill="#ffd23f" stroke="#0d0620" stroke-width="2.4"/><rect x="92" y="86" width="50" height="16" rx="8" fill="#fff" stroke="#0d0620" stroke-width="2.4"/><rect x="150" y="86" width="50" height="16" rx="8" fill="#fff" stroke="#0d0620" stroke-width="2.4"/><rect x="34" y="114" width="84" height="96" rx="10" fill="#fff" stroke="#0d0620" stroke-width="3"/><rect x="40" y="120" width="72" height="44" rx="7" fill="#ff8fc0"/><circle cx="76" cy="142" r="13" fill="#fff" opacity=".55"/><rect x="42" y="172" width="54" height="6" rx="3.5" fill="#cfc6e6"/><rect x="42" y="184" width="32" height="6" rx="3.5" fill="#ffd23f"/><circle cx="102" cy="190" r="9" fill="#2de2e6" stroke="#0d0620" stroke-width="2.4"/><path d="M98 190h8M102 186v8" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round"/><rect x="126" y="114" width="84" height="96" rx="10" fill="#fff" stroke="#0d0620" stroke-width="3"/><rect x="132" y="120" width="72" height="44" rx="7" fill="#2de2e6"/><circle cx="168" cy="142" r="13" fill="#fff" opacity=".55"/><rect x="134" y="172" width="54" height="6" rx="3.5" fill="#cfc6e6"/><rect x="134" y="184" width="32" height="6" rx="3.5" fill="#ffd23f"/><circle cx="194" cy="190" r="9" fill="#2de2e6" stroke="#0d0620" stroke-width="2.4"/><path d="M190 190h8M194 186v8" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round"/><rect x="34" y="218" width="84" height="96" rx="10" fill="#fff" stroke="#0d0620" stroke-width="3"/><rect x="40" y="224" width="72" height="44" rx="7" fill="#ffd23f"/><circle cx="76" cy="246" r="13" fill="#fff" opacity=".55"/><rect x="42" y="276" width="54" height="6" rx="3.5" fill="#cfc6e6"/><rect x="42" y="288" width="32" height="6" rx="3.5" fill="#ffd23f"/><circle cx="102" cy="294" r="9" fill="#2de2e6" stroke="#0d0620" stroke-width="2.4"/><path d="M98 294h8M102 290v8" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round"/><rect x="126" y="218" width="84" height="96" rx="10" fill="#fff" stroke="#0d0620" stroke-width="3"/><rect x="132" y="224" width="72" height="44" rx="7" fill="#8a6bff"/><circle cx="168" cy="246" r="13" fill="#fff" opacity=".55"/><rect x="134" y="276" width="54" height="6" rx="3.5" fill="#cfc6e6"/><rect x="134" y="288" width="32" height="6" rx="3.5" fill="#ffd23f"/><circle cx="194" cy="294" r="9" fill="#2de2e6" stroke="#0d0620" stroke-width="2.4"/><path d="M190 294h8M194 290v8" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round"/><rect x="32" y="352" width="180" height="40" rx="20" fill="#25d366" stroke="#0d0620" stroke-width="3.4"/><text x="122" y="379" font-family="VT323,monospace" font-size="20" fill="#fff" text-anchor="middle" font-weight="400">ENVIAR PEDIDO</text></g>
+<rect x="92" y="14" width="56" height="9" rx="4.5" fill="#0d0620"/>
+<path d="M32 40Q70 34 110 36" stroke="#fff" stroke-opacity=".0"/></svg></div>
+</section>
+
+<section class="wrap secao">
+  <span class="etiqueta">O QUE VEM NELE</span>
+  <h2>Recursos do Loja Simples</h2>
+  <div class="recursos"><article class="recurso" style="--c:#2de2e6"><span class="icone" style="--c:#2de2e6"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg></span><h3>Vitrine ou cardápio</h3><p>Seus produtos organizados, com foto, nome e preço.</p></article><article class="recurso" style="--c:#2de2e6"><span class="icone" style="--c:#2de2e6"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2.4 11h9.2L20 8H7"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg></span><h3>Carrinho no próprio celular</h3><p>O cliente vai juntando os itens e o carrinho fica guardado no aparelho dele.</p></article><article class="recurso" style="--c:#2de2e6"><span class="icone" style="--c:#2de2e6"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.4-2-1.4-2.4-2.4l1-1-1-2Z"/></svg></span><h3>Pedido direto no WhatsApp</h3><p>No fim, o pedido vai montado para o seu número.</p></article><article class="recurso" style="--c:#2de2e6"><span class="icone" style="--c:#2de2e6"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0620" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h3>Feito para o celular</h3><p>Abre rápido e funciona bem em tela pequena.</p></article></div>
+</section>
+
+<section class="wrap secao">
+  <div class="para">
+    <span class="etiqueta">PARA QUEM É</span>
+    <p>Para quem vende pelo WhatsApp e quer um catálogo bonito, de fácil atualização, sem pagamento online.</p>
+  </div>
+</section>
+
+<section class="wrap secao" id="contato">
+  <div class="cta">
+    <div>
+      <h2>Quer um assim para o seu negócio?</h2>
+      <p>Me chama no WhatsApp, conta o que você precisa e a gente monta o seu.</p>
+    </div>
+    <a class="btn btn-zap js-whats" href="#contato">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<section class="wrap secao"><span class="etiqueta">OUTROS MODELOS</span><div class="outros"><a class="chip-link" href="loja-completa.html" style="--c:#ff2e88">02 Loja Completa</a><a class="chip-link" href="catalogo-pro.html" style="--c:#ffd23f">03 Catálogo de Carros</a><a class="chip-link" href="agendamento.html" style="--c:#8a6bff">04 Agendamento</a><a class="chip-link" href="landing.html" style="--c:#6af2c4">05 Landing Page</a><a class="chip-link" href="biolink.html" style="--c:#ff8fc0">06 Biolink</a></div></section>
+</main>
+<footer class="rodape wrap"><span>AmTech · Anderson Menegatti · Chapecó (SC)</span><a href="/">amtech</a></footer>
+<script src="assets/config.js"></script>
+<script src="assets/pagina.js"></script>
 </body>
 </html>

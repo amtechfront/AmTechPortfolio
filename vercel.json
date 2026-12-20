@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/templates/index.html", "destination": "/templates/index.html" },
     { "source": "/templates/loja-simples.html", "destination": "/templates/loja-simples.html" },
     { "source": "/templates/loja-completa.html", "destination": "/templates/loja-completa.html" },
     { "source": "/templates/catalogo-pro.html", "destination": "/templates/catalogo-pro.html" },
