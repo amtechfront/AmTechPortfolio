@@ -18,7 +18,7 @@ export default function Templates() {
           {templates.map((t) => (
             <a
               key={t.nome}
-              href={`/templates/${t.nome}.html`}
+              href={t.demo}
               target="_blank"
               rel="noopener noreferrer"
               className="card flex flex-col gap-4 p-7 border-2 bg-[#03203f] hover:border-[#ff2e88] transition-colors group"
